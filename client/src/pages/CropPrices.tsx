@@ -150,20 +150,20 @@ export default function CropPrices() {
                     return (
                       <tr key={price.id} className="border-b last:border-0 hover-elevate" data-testid={`price-row-${price.id}`}>
                         <td className="py-4 px-6">
-                          <div className="font-medium">{price.name}</div>
+                          <div className="font-medium" data-testid={`text-crop-name-${price.id}`}>{price.name}</div>
                           <div className="text-sm text-muted-foreground capitalize md:hidden">
                             {price.category} • {price.unit}
                           </div>
                         </td>
                         <td className="py-4 px-6 text-right">
-                          <span className="text-lg font-semibold">{price.todayPrice}</span>
+                          <span className="text-lg font-semibold" data-testid={`text-today-price-${price.id}`}>{price.todayPrice}</span>
                           <span className="text-sm text-muted-foreground">/{price.unit}</span>
                         </td>
-                        <td className="py-4 px-6 text-right text-muted-foreground hidden sm:table-cell">
+                        <td className="py-4 px-6 text-right text-muted-foreground hidden sm:table-cell" data-testid={`text-yesterday-price-${price.id}`}>
                           {price.yesterdayPrice}/{price.unit}
                         </td>
                         <td className="py-4 px-6 text-right">
-                          <div className={`inline-flex items-center gap-1 px-2 py-1 rounded-md ${change.bgColor}`}>
+                          <div className={`inline-flex items-center gap-1 px-2 py-1 rounded-md ${change.bgColor}`} data-testid={`text-price-change-${price.id}`}>
                             <ChangeIcon className={`w-4 h-4 ${change.color}`} />
                             <span className={`font-medium ${change.color}`}>
                               {change.value > 0 ? "+" : ""}
@@ -171,7 +171,7 @@ export default function CropPrices() {
                             </span>
                           </div>
                         </td>
-                        <td className="py-4 px-6 text-right text-muted-foreground capitalize hidden md:table-cell">
+                        <td className="py-4 px-6 text-right text-muted-foreground capitalize hidden md:table-cell" data-testid={`text-unit-${price.id}`}>
                           {price.unit}
                         </td>
                       </tr>
@@ -181,10 +181,10 @@ export default function CropPrices() {
               </table>
             </div>
           ) : (
-            <div className="text-center py-12">
+            <div className="text-center py-12" data-testid="empty-state-crops">
               <Search className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
-              <h3 className="font-medium text-lg mb-1">No crops found</h3>
-              <p className="text-muted-foreground">
+              <h3 className="font-medium text-lg mb-1" data-testid="text-no-crops-found">No crops found</h3>
+              <p className="text-muted-foreground" data-testid="text-empty-state-message">
                 Try adjusting your search or filter to find what you're looking for
               </p>
             </div>
@@ -192,7 +192,7 @@ export default function CropPrices() {
         </CardContent>
       </Card>
 
-      <div className="mt-4 text-sm text-muted-foreground text-center">
+      <div className="mt-4 text-sm text-muted-foreground text-center" data-testid="text-price-disclaimer">
         Prices are indicative and may vary. Last updated: Today, 8:00 AM
       </div>
     </div>

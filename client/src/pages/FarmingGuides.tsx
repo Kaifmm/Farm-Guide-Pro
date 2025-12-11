@@ -140,41 +140,41 @@ export default function FarmingGuides() {
                   <TabsTrigger value="harvest" data-testid="tab-guide-harvest">Harvest</TabsTrigger>
                 </TabsList>
 
-                <TabsContent value="overview" className="mt-4 space-y-4">
-                  <p className="text-muted-foreground">{selectedGuide.description}</p>
+                <TabsContent value="overview" className="mt-4 space-y-4" data-testid="tab-content-overview">
+                  <p className="text-muted-foreground" data-testid="text-guide-description">{selectedGuide.description}</p>
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
+                    <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg" data-testid="stat-guide-season">
                       <Calendar className="w-5 h-5 text-primary" />
                       <div>
                         <div className="text-sm text-muted-foreground">Season</div>
-                        <div className="font-medium">{selectedGuide.season}</div>
+                        <div className="font-medium" data-testid="text-guide-season">{selectedGuide.season}</div>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
+                    <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg" data-testid="stat-guide-duration">
                       <Clock className="w-5 h-5 text-primary" />
                       <div>
                         <div className="text-sm text-muted-foreground">Duration</div>
-                        <div className="font-medium">{selectedGuide.duration}</div>
+                        <div className="font-medium" data-testid="text-guide-duration">{selectedGuide.duration}</div>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
+                    <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg" data-testid="stat-guide-yield">
                       <TrendingUp className="w-5 h-5 text-primary" />
                       <div>
                         <div className="text-sm text-muted-foreground">Expected Yield</div>
-                        <div className="font-medium">{selectedGuide.yield}</div>
+                        <div className="font-medium" data-testid="text-guide-yield">{selectedGuide.yield}</div>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
+                    <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg" data-testid="stat-guide-spacing">
                       <Sun className="w-5 h-5 text-primary" />
                       <div>
                         <div className="text-sm text-muted-foreground">Spacing</div>
-                        <div className="font-medium">{selectedGuide.spacing}</div>
+                        <div className="font-medium" data-testid="text-guide-spacing">{selectedGuide.spacing}</div>
                       </div>
                     </div>
                   </div>
                 </TabsContent>
 
-                <TabsContent value="sowing" className="mt-4">
+                <TabsContent value="sowing" className="mt-4" data-testid="tab-content-sowing">
                   <Card>
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2">
@@ -185,13 +185,13 @@ export default function FarmingGuides() {
                     <CardContent className="space-y-4">
                       <div>
                         <h4 className="font-medium mb-2">Best Sowing Time</h4>
-                        <p className="text-muted-foreground">{selectedGuide.sowingTime}</p>
+                        <p className="text-muted-foreground" data-testid="text-sowing-time">{selectedGuide.sowingTime}</p>
                       </div>
                       <div>
                         <h4 className="font-medium mb-2">Spacing Requirements</h4>
-                        <p className="text-muted-foreground">{selectedGuide.spacing}</p>
+                        <p className="text-muted-foreground" data-testid="text-sowing-spacing">{selectedGuide.spacing}</p>
                       </div>
-                      <div className="p-4 bg-primary/5 rounded-lg border border-primary/20">
+                      <div className="p-4 bg-primary/5 rounded-lg border border-primary/20" data-testid="tip-sowing">
                         <h4 className="font-medium text-primary mb-2">Tip</h4>
                         <p className="text-sm text-muted-foreground">
                           Ensure soil is well-prepared and moist before sowing for best germination rates.
@@ -201,7 +201,7 @@ export default function FarmingGuides() {
                   </Card>
                 </TabsContent>
 
-                <TabsContent value="irrigation" className="mt-4">
+                <TabsContent value="irrigation" className="mt-4" data-testid="tab-content-irrigation">
                   <Card>
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2">
@@ -210,8 +210,8 @@ export default function FarmingGuides() {
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-muted-foreground mb-4">{selectedGuide.irrigation}</p>
-                      <div className="p-4 bg-blue-500/5 rounded-lg border border-blue-500/20">
+                      <p className="text-muted-foreground mb-4" data-testid="text-irrigation-info">{selectedGuide.irrigation}</p>
+                      <div className="p-4 bg-blue-500/5 rounded-lg border border-blue-500/20" data-testid="tip-irrigation">
                         <h4 className="font-medium text-blue-600 dark:text-blue-400 mb-2">
                           Water Management Tip
                         </h4>
@@ -224,7 +224,7 @@ export default function FarmingGuides() {
                   </Card>
                 </TabsContent>
 
-                <TabsContent value="fertilizer" className="mt-4">
+                <TabsContent value="fertilizer" className="mt-4" data-testid="tab-content-fertilizer">
                   <Card>
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2">
@@ -233,8 +233,8 @@ export default function FarmingGuides() {
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-muted-foreground mb-4">{selectedGuide.fertilizer}</p>
-                      <div className="p-4 bg-orange-500/5 rounded-lg border border-orange-500/20">
+                      <p className="text-muted-foreground mb-4" data-testid="text-fertilizer-info">{selectedGuide.fertilizer}</p>
+                      <div className="p-4 bg-orange-500/5 rounded-lg border border-orange-500/20" data-testid="tip-fertilizer">
                         <h4 className="font-medium text-orange-600 dark:text-orange-400 mb-2">
                           Application Note
                         </h4>
@@ -247,7 +247,7 @@ export default function FarmingGuides() {
                   </Card>
                 </TabsContent>
 
-                <TabsContent value="harvest" className="mt-4">
+                <TabsContent value="harvest" className="mt-4" data-testid="tab-content-harvest">
                   <Card>
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2">
@@ -258,13 +258,13 @@ export default function FarmingGuides() {
                     <CardContent className="space-y-4">
                       <div>
                         <h4 className="font-medium mb-2">Crop Duration</h4>
-                        <p className="text-muted-foreground">{selectedGuide.duration}</p>
+                        <p className="text-muted-foreground" data-testid="text-harvest-duration">{selectedGuide.duration}</p>
                       </div>
                       <div>
                         <h4 className="font-medium mb-2">Expected Yield</h4>
-                        <p className="text-muted-foreground">{selectedGuide.yield}</p>
+                        <p className="text-muted-foreground" data-testid="text-harvest-yield">{selectedGuide.yield}</p>
                       </div>
-                      <div className="p-4 bg-green-500/5 rounded-lg border border-green-500/20">
+                      <div className="p-4 bg-green-500/5 rounded-lg border border-green-500/20" data-testid="tip-harvest">
                         <h4 className="font-medium text-green-600 dark:text-green-400 mb-2">
                           Harvest Tip
                         </h4>

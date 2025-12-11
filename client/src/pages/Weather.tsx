@@ -62,25 +62,26 @@ function getWeatherGradient(condition: string) {
 
 function ForecastCard({ day, isToday }: { day: DayForecast; isToday: boolean }) {
   const Icon = getWeatherIcon(day.condition);
+  const dayId = day.day.toLowerCase().replace(/\s+/g, '-');
   
   return (
-    <Card className={`${isToday ? "ring-2 ring-primary" : ""}`} data-testid={`card-forecast-${day.day.toLowerCase()}`}>
+    <Card className={`${isToday ? "ring-2 ring-primary" : ""}`} data-testid={`card-forecast-${dayId}`}>
       <CardContent className="p-4 text-center">
-        <div className="font-medium mb-1" data-testid={`text-forecast-day-${day.day.toLowerCase()}`}>{isToday ? "Today" : day.day}</div>
-        <div className="text-xs text-muted-foreground mb-3">{day.date}</div>
+        <div className="font-medium mb-1" data-testid={`text-forecast-day-${dayId}`}>{isToday ? "Today" : day.day}</div>
+        <div className="text-xs text-muted-foreground mb-3" data-testid={`text-forecast-date-${dayId}`}>{day.date}</div>
         <div className={`w-14 h-14 mx-auto rounded-full bg-gradient-to-br ${getWeatherGradient(day.condition)} flex items-center justify-center mb-3`}>
           <Icon className="w-8 h-8 text-white" />
         </div>
-        <div className="text-lg font-semibold">
+        <div className="text-lg font-semibold" data-testid={`text-forecast-temp-${dayId}`}>
           {day.high}° <span className="text-muted-foreground font-normal">/ {day.low}°</span>
         </div>
-        <div className="text-sm text-muted-foreground capitalize mt-1">{day.condition}</div>
+        <div className="text-sm text-muted-foreground capitalize mt-1" data-testid={`text-forecast-condition-${dayId}`}>{day.condition}</div>
         <div className="flex items-center justify-center gap-4 mt-3 text-sm">
-          <div className="flex items-center gap-1 text-blue-500">
+          <div className="flex items-center gap-1 text-blue-500" data-testid={`text-forecast-rain-${dayId}`}>
             <Droplets className="w-4 h-4" />
             <span>{day.rainProbability}%</span>
           </div>
-          <div className="flex items-center gap-1 text-muted-foreground">
+          <div className="flex items-center gap-1 text-muted-foreground" data-testid={`text-forecast-wind-${dayId}`}>
             <Wind className="w-4 h-4" />
             <span>{day.windSpeed}</span>
           </div>
@@ -154,32 +155,32 @@ export default function Weather() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-4 md:gap-6">
-                  <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-lg p-3">
+                  <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-lg p-3" data-testid="hero-stat-humidity">
                     <Droplets className="w-6 h-6" />
                     <div>
                       <div className="text-sm opacity-75">Humidity</div>
-                      <div className="text-lg font-semibold">{weather.current.humidity}%</div>
+                      <div className="text-lg font-semibold" data-testid="text-hero-humidity">{weather.current.humidity}%</div>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-lg p-3">
+                  <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-lg p-3" data-testid="hero-stat-wind">
                     <Wind className="w-6 h-6" />
                     <div>
                       <div className="text-sm opacity-75">Wind</div>
-                      <div className="text-lg font-semibold">{weather.current.windSpeed} km/h</div>
+                      <div className="text-lg font-semibold" data-testid="text-hero-wind">{weather.current.windSpeed} km/h</div>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-lg p-3">
+                  <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-lg p-3" data-testid="hero-stat-sunrise">
                     <Sunrise className="w-6 h-6" />
                     <div>
                       <div className="text-sm opacity-75">Sunrise</div>
-                      <div className="text-lg font-semibold">{weather.sunrise}</div>
+                      <div className="text-lg font-semibold" data-testid="text-hero-sunrise">{weather.sunrise}</div>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-lg p-3">
+                  <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-lg p-3" data-testid="hero-stat-sunset">
                     <Sunset className="w-6 h-6" />
                     <div>
                       <div className="text-sm opacity-75">Sunset</div>
-                      <div className="text-lg font-semibold">{weather.sunset}</div>
+                      <div className="text-lg font-semibold" data-testid="text-hero-sunset">{weather.sunset}</div>
                     </div>
                   </div>
                 </div>

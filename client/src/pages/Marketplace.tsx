@@ -383,11 +383,11 @@ export default function Marketplace() {
                 <div className="space-y-3 mb-4">
                   <div className="flex items-center justify-between">
                     <span className="text-muted-foreground">Quantity</span>
-                    <span className="font-medium">{listing.quantity} {listing.unit}</span>
+                    <span className="font-medium" data-testid={`text-listing-quantity-${listing.id}`}>{listing.quantity} {listing.unit}</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-muted-foreground">Price</span>
-                    <span className="font-semibold text-lg text-primary">
+                    <span className="font-semibold text-lg text-primary" data-testid={`text-listing-price-${listing.id}`}>
                       {listing.pricePerUnit}/{listing.unit}
                     </span>
                   </div>
@@ -402,11 +402,11 @@ export default function Marketplace() {
                 <div className="space-y-2 text-sm border-t pt-4">
                   <div className="flex items-center gap-2 text-muted-foreground">
                     <User className="w-4 h-4" />
-                    <span>{listing.sellerName}</span>
+                    <span data-testid={`text-listing-seller-${listing.id}`}>{listing.sellerName}</span>
                   </div>
                   <div className="flex items-center gap-2 text-muted-foreground">
                     <MapPin className="w-4 h-4" />
-                    <span>{listing.location}</span>
+                    <span data-testid={`text-listing-location-${listing.id}`}>{listing.location}</span>
                   </div>
                 </div>
 

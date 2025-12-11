@@ -153,7 +153,7 @@ export default function Schemes() {
                         <ExternalLink className="w-4 h-4 ml-2" />
                       </a>
                     </Button>
-                    <Button variant="outline">
+                    <Button variant="outline" data-testid={`download-form-${scheme.id}`}>
                       Download Form
                     </Button>
                   </div>
@@ -184,7 +184,7 @@ export default function Schemes() {
                 for assistance with scheme applications.
               </p>
             </div>
-            <Button variant="outline">
+            <Button variant="outline" data-testid="button-find-center">
               Find Nearest Center
             </Button>
           </div>
